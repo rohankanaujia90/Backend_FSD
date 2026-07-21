@@ -2,12 +2,12 @@ git command
 local repo to cloud repo
 git status
 git init
-git add file name/.
+git add .
 git commit -m "msg"
 git branch -M main
-git remote add origin githubrepo url 
+git remote add origin <github-repo-url>
 git push -u origin main
 cloud to local repo
-git clone url
+git clone <github-repo-url>
 git log
-git checkout
+git checkout <branch-name>
