@@ -6,7 +6,7 @@ Node.js, Express, MongoDB and React work for FSD Workshop-I.
 
 ## Project
 
-[Library Management System](Library-Management-System): students issue and return books, librarians manage them (MERN with login).
+[Library Management System](Library-Management-System): add books, issue them to students and track returns (MERN).
 
 ## Experiments
 
