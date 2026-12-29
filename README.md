@@ -2,11 +2,15 @@
 
 Node.js, Express, MongoDB and React work for FSD Workshop-I.
 
-**Live website:** https://college-library-rohan.onrender.com ([deployment steps](Library-Management-System/README.md#deploy-on-render))
+**Live websites:**
 
-## Project
+- Portfolio: https://rohankanaujia.vercel.app
+- Library Management System: https://college-library-rohan.onrender.com
 
-[Library Management System](Library-Management-System): add books, issue them to students and track returns (MERN).
+## Projects
+
+- [Portfolio](Portfolio): my projects, skills and a contact form (MERN).
+- [Library Management System](Library-Management-System): add books, issue them to students and track returns (MERN).
 
 ## Experiments
 
