@@ -4,6 +4,10 @@ Node.js, Express, MongoDB and React work for FSD Workshop-I.
 
 **Live website:** _not deployed yet_ ([deployment steps](FSD_Workshop_Experiments/Experiment-12-Student-Management-System/README.md#deploy-on-render))
 
+## Project
+
+[Library Management System](Library-Management-System): students issue and return books, librarians manage them (MERN with login).
+
 ## Experiments
 
 | No. | Experiment |
