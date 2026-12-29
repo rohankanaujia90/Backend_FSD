@@ -1,17 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getMyLoans, getActiveLoans, returnBook } from '../api.js';
+import { getLoans, returnBook } from '../api.js';
 
 const formatDate = value =>
   new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
-// Shows the user's own books, or every issued book when "all" is set
-function Loans({ all = false, run }) {
+function Loans({ run }) {
   const [loans, setLoans] = useState(null);
 
-  const load = useCallback(
-    () => run(async () => setLoans(await (all ? getActiveLoans() : getMyLoans()))),
-    [all, run]
-  );
+  const load = useCallback(() => run(async () => setLoans(await getLoans())), [run]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -21,7 +17,7 @@ function Loans({ all = false, run }) {
 
   return (
     <section>
-      {loans?.length === 0 && <p>{all ? 'No books are issued right now.' : 'You have not issued any books yet.'}</p>}
+      {loans?.length === 0 && <p>No books have been issued yet.</p>}
       <ul>
         {loans?.map(loan => {
           const overdue = !loan.returned && new Date(loan.dueAt) < new Date();
@@ -29,7 +25,7 @@ function Loans({ all = false, run }) {
             <li key={loan._id} className="row">
               <div className="row-text">
                 <strong>{loan.bookTitle}</strong>
-                {all && <span>{loan.user ? `${loan.user.name}, ${loan.user.email}` : 'Deleted account'}</span>}
+                <span>{loan.studentName}, {loan.rollNumber}</span>
                 <span className={overdue ? 'overdue' : ''}>
                   {loan.returned
                     ? `Returned on ${formatDate(loan.returnedAt)}`

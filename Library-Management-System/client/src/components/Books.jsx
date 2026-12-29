@@ -1,24 +1,22 @@
 import { useEffect, useState } from 'react';
 import BookForm from './BookForm.jsx';
-import { getBooks, getMyLoans, createBook, updateBook, deleteBook, issueBook } from '../api.js';
+import IssueForm from './IssueForm.jsx';
+import { getBooks, createBook, updateBook, deleteBook, issueBook } from '../api.js';
 
-function Books({ user, run }) {
+function Books({ run }) {
   const [books, setBooks] = useState(null);
-  const [heldIds, setHeldIds] = useState([]);
   const [query, setQuery] = useState({ search: '', available: false });
   const [refresh, setRefresh] = useState(0);
   // null: form closed, {}: new book, a book: editing it
   const [editing, setEditing] = useState(null);
-  const isLibrarian = user.role === 'librarian';
+  const [issuing, setIssuing] = useState(null);
 
   useEffect(() => {
     let ignore = false;
     // Wait briefly so that typing does not send a request for every key
     const timer = setTimeout(() => run(async () => {
-      const [list, loans] = await Promise.all([getBooks(query), getMyLoans()]);
-      if (ignore) return;
-      setBooks(list);
-      setHeldIds(loans.filter(loan => !loan.returned).map(loan => loan.book));
+      const list = await getBooks(query);
+      if (!ignore) setBooks(list);
     }), 200);
     return () => {
       ignore = true;
@@ -39,6 +37,14 @@ function Books({ user, run }) {
       editing._id ? 'Book updated' : 'Book added'
     );
     if (saved) setEditing(null);
+  };
+
+  const handleIssue = async student => {
+    const issued = await change(
+      () => issueBook({ ...student, bookId: issuing._id }),
+      `"${issuing.title}" issued to ${student.studentName} for 14 days`
+    );
+    if (issued) setIssuing(null);
   };
 
   const handleDelete = book => {
@@ -63,7 +69,7 @@ function Books({ user, run }) {
           />
           Available only
         </label>
-        {isLibrarian && <button onClick={() => setEditing({})}>Add a book</button>}
+        <button onClick={() => { setIssuing(null); setEditing({}); }}>Add a book</button>
       </div>
 
       {editing && (
@@ -75,36 +81,28 @@ function Books({ user, run }) {
         />
       )}
 
+      {issuing && (
+        <IssueForm key={issuing._id} book={issuing} onIssue={handleIssue} onCancel={() => setIssuing(null)} />
+      )}
+
       {books?.length === 0 && <p>No books found.</p>}
       <ul>
-        {books?.map(book => {
-          const held = heldIds.includes(book._id);
-          return (
-            <li key={book._id} className="row">
-              <div className="row-text">
-                <strong>{book.title}</strong>
-                <span>{book.author}, {book.category}</span>
-              </div>
-              <span className={book.availableCopies ? 'copies' : 'copies none'}>
-                {book.availableCopies} of {book.totalCopies} available
-              </span>
-              <div className="actions">
-                <button
-                  disabled={held || !book.availableCopies}
-                  onClick={() => change(() => issueBook(book._id), `"${book.title}" issued for 14 days`)}
-                >
-                  {held ? 'Issued to you' : 'Issue'}
-                </button>
-                {isLibrarian && (
-                  <>
-                    <button className="plain" onClick={() => setEditing(book)}>Edit</button>
-                    <button className="plain danger" onClick={() => handleDelete(book)}>Delete</button>
-                  </>
-                )}
-              </div>
-            </li>
-          );
-        })}
+        {books?.map(book => (
+          <li key={book._id} className="row">
+            <div className="row-text">
+              <strong>{book.title}</strong>
+              <span>{book.author}, {book.category}</span>
+            </div>
+            <span className={book.availableCopies ? 'copies' : 'copies none'}>
+              {book.availableCopies} of {book.totalCopies} available
+            </span>
+            <div className="actions">
+              <button disabled={!book.availableCopies} onClick={() => { setEditing(null); setIssuing(book); }}>Issue</button>
+              <button className="plain" onClick={() => { setIssuing(null); setEditing(book); }}>Edit</button>
+              <button className="plain danger" onClick={() => handleDelete(book)}>Delete</button>
+            </div>
+          </li>
+        ))}
       </ul>
     </section>
   );

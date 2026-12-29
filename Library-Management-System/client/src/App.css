@@ -4,18 +4,14 @@ h1, h2 { margin: 0; }
 h1 { font-size: 24px; }
 h2 { font-size: 19px; }
 
-header { background: #4a2352; color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-header h1 { margin-right: auto; }
-header button { background: transparent; border-color: #fff; }
+header { background: #4a2352; color: #fff; padding: 16px 24px; }
 main { max-width: 900px; margin: 0 auto; padding: 20px 24px; }
-.loading { text-align: center; padding: 40px; }
 
 input, button { font: inherit; padding: 9px 12px; border: 1px solid #aaa2b1; border-radius: 4px; }
 button { cursor: pointer; background: #4a2352; border-color: #4a2352; color: #fff; }
 button:disabled { background: #e3dfe6; border-color: #e3dfe6; color: #5c5463; cursor: default; }
 button.plain { background: #fff; color: #4a2352; border-color: #aaa2b1; }
 button.danger { color: #b3261e; }
-button.link { background: none; border: 0; color: #4a2352; text-decoration: underline; }
 
 nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #cfc9d4; margin-bottom: 16px; }
 nav button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: #26212b; }
@@ -23,7 +19,6 @@ nav button[aria-current] { border-bottom-color: #4a2352; font-weight: 600; }
 
 .panel { background: #fff; border: 1px solid #d9d4dd; border-radius: 6px; padding: 20px; display: grid; gap: 14px; }
 .panel label { display: grid; gap: 4px; }
-.auth { max-width: 420px; padding-top: 48px; }
 .book-form { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 16px; }
 .book-form h2, .book-form .actions { grid-column: 1 / -1; }
 
@@ -43,4 +38,3 @@ ul:empty { display: none; }
 .error, .success { padding: 10px 12px; border-radius: 4px; margin: 0 0 16px; }
 .error { background: #fdecea; color: #b3261e; }
 .success { background: #e4f3e9; color: #1d6b3a; }
-.panel .error { margin: 0; }

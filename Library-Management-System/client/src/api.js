@@ -9,17 +9,11 @@ async function request(path, method = 'GET', body) {
   return data;
 }
 
-export const getMe = () => request('/auth/me');
-export const login = form => request('/auth/login', 'POST', form);
-export const register = form => request('/auth/register', 'POST', form);
-export const logout = () => request('/auth/logout', 'POST');
-
 export const getBooks = params => request(`/books?${new URLSearchParams(params)}`);
 export const createBook = book => request('/books', 'POST', book);
 export const updateBook = (id, book) => request(`/books/${id}`, 'PUT', book);
 export const deleteBook = id => request(`/books/${id}`, 'DELETE');
 
-export const getMyLoans = () => request('/loans/mine');
-export const getActiveLoans = () => request('/loans');
-export const issueBook = bookId => request('/loans', 'POST', { bookId });
+export const getLoans = () => request('/loans');
+export const issueBook = loan => request('/loans', 'POST', loan);
 export const returnBook = id => request(`/loans/${id}/return`, 'PUT');
