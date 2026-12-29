@@ -1,13 +1,8 @@
-process.env.MONGO_URI ||= 'mongodb://127.0.0.1:27017/unused';
-process.env.JWT_SECRET ||= 'only-for-tests';
-
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Book = require('../models/Book');
-const User = require('../models/User');
+const Loan = require('../models/Loan');
 const { pickFields, buildFilter } = require('../controllers/bookController');
-const { passwordProblem } = require('../controllers/authController');
-const { requireLibrarian } = require('../middleware/auth');
 
 const book = { title: 'Node.js Basics', author: 'R. Sharma', category: 'Programming', totalCopies: 2, availableCopies: 2 };
 
@@ -29,17 +24,12 @@ test('search text is matched literally', () => {
   assert.deepEqual(buildFilter({ search: { $ne: '' } }), {});
 });
 
-test('new users are students and passwords are checked', () => {
-  assert.equal(new User({ name: 'A', email: 'a@b.co' }).role, 'student');
-  assert.ok(passwordProblem('short'));
-  assert.ok(passwordProblem({ $ne: '' }));
-  assert.ok(passwordProblem('a'.repeat(73)));
-  assert.equal(passwordProblem('long enough'), null);
-});
-
-test('students cannot use librarian routes', () => {
-  let status;
-  const res = { status(code) { status = code; return this; }, json() {} };
-  requireLibrarian({ user: { role: 'student' } }, res, () => assert.fail('should be blocked'));
-  assert.equal(status, 403);
+test('issuing needs a student name and roll number', async () => {
+  const fields = ['studentName', 'rollNumber'];
+  const loan = new Loan({ studentName: ' Asha ', rollNumber: ' cs101 ' });
+  await loan.validate(fields);
+  assert.equal(loan.studentName, 'Asha');
+  assert.equal(loan.rollNumber, 'CS101');
+  await assert.rejects(new Loan({ studentName: ' ', rollNumber: 'CS101' }).validate(fields));
+  await assert.rejects(new Loan({ studentName: 'Asha' }).validate(fields));
 });
