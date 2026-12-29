@@ -3,7 +3,7 @@
 A MERN application where students issue and return library books, and librarians manage the collection.
 
 - **GitHub repository:** https://github.com/rohankanaujia90/Backend_FSD
-- **Live link:** _not deployed yet_
+- **Live link:** https://college-library-rohan.onrender.com (the free server sleeps when unused, so the first visit can take about a minute)
 
 ![Librarian view](screenshots/librarian.png)
 ![Student view](screenshots/books.png)
